@@ -1,0 +1,118 @@
+:root {
+  --robot-blue: #00f2ff;
+  --robot-purple: #7000ff;
+  --dark-bg: #050505;
+  --panel-bg: rgba(20, 20, 25, 0.8);
+}
+
+/* 1. The Mech-Bay Background */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--dark-bg);
+  background-image: 
+    linear-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+  background-size: 30px 30px; /* Futuristic Grid */
+  font-family: 'Orbitron', sans-serif;
+  overflow: hidden;
+}
+
+/* 2. Cybernetic Floating Gear */
+.gear {
+  position: absolute;
+  border: 4px dashed var(--robot-blue);
+  border-radius: 50%;
+  opacity: 0.2;
+  animation: rotateGear 20s linear infinite;
+}
+
+@keyframes rotateGear {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 3. The Metal-Plate Card */
+.login-card {
+  background: var(--panel-bg);
+  backdrop-filter: blur(15px);
+  border: 2px solid #333;
+  padding: 3rem;
+  border-radius: 10px; /* Sharp, industrial corners */
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 1);
+  color: white;
+  clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%); /* Angled tech corners */
+}
+
+/* 4. Glowing Inputs */
+.input-group input {
+  width: 100%;
+  background: #111;
+  border: 1px solid #444;
+  padding: 15px;
+  margin-bottom: 1.5rem;
+  color: var(--robot-blue);
+  font-family: 'Share Tech Mono', monospace;
+  transition: 0.3s;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: var(--robot-blue);
+  box-shadow: 0 0 10px var(--robot-blue);
+  background: #1a1a1a;
+}
+
+/* 5. Plasma Button */
+.login-button {
+  width: 100%;
+  padding: 16px;
+  background: transparent;
+  color: var(--robot-blue);
+  border: 2px solid var(--robot-blue);
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+  text-transform: uppercase;
+}
+
+.login-button:hover {
+  background: var(--robot-blue);
+  color: #000;
+  box-shadow: 0 0 30px var(--robot-blue);
+  transform: translateY(-2px);
+}
+@keyframes scanIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+    filter: brightness(2) blue(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: brightness(1) blue(0);
+  }
+}.error-text {
+  background: rgba(255, 0, 85, 0.1);
+  border: 1px solid #ff0055;
+  padding: 8px;
+  border-radius: 4px;
+  animation: glitch 0.3s infinite;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
